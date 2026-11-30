@@ -1,0 +1,33 @@
+name: CI
+on:
+  push:
+  pull_request:
+jobs:
+  test:
+    name: Node ${{ matrix.node }}, Fastify ${{ matrix.fastify }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [20, 22, 24]
+        fastify: ["4", "5"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm ci --no-audit --no-fund
+      - run: npm install --no-save --no-audit --no-fund fastify@${{ matrix.fastify }}
+      - run: node -p "'fastify ' + require('fastify/package.json').version"
+      - run: npm run test:unit
+      - run: npm run test:types
+        if: matrix.fastify == '5'
+  package:
+    name: Package contents
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: npm pack --dry-run

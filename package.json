@@ -1,0 +1,64 @@
+{
+  "name": "fastify-gunsnprices",
+  "version": "0.1.0",
+  "description": "Fastify plugin that parses gun and ammo product titles (brand, model, caliber, capacity, barrel length, rounds, cost per round) and can serve the parser as JSON routes. Built on the GunsNPrices parser.",
+  "main": "index.js",
+  "types": "index.d.ts",
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "lib",
+    "examples",
+    "README.md",
+    "LICENSE",
+    "LICENSE-DATA",
+    "CHANGELOG.md"
+  ],
+  "keywords": [
+    "fastify",
+    "fastify-plugin",
+    "firearms",
+    "guns",
+    "ammo",
+    "ammunition",
+    "caliber",
+    "cost-per-round",
+    "product-title",
+    "parser",
+    "gunsnprices"
+  ],
+  "author": "GunsNPrices <app@gunsnprices.com> (https://gunsnprices.com)",
+  "license": "MIT",
+  "homepage": "https://gunsnprices.com/developers",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gunsnprices/fastify-gunsnprices.git"
+  },
+  "bugs": {
+    "url": "https://github.com/gunsnprices/fastify-gunsnprices/issues"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "npm run test:unit && npm run test:types",
+    "test:unit": "node --test test/*.test.js",
+    "test:types": "tsc -p test/types/tsconfig.json",
+    "example": "node examples/server.js"
+  },
+  "peerDependencies": {
+    "fastify": "^4.0.0 || ^5.0.0"
+  },
+  "dependencies": {
+    "fastify-plugin": "^5.0.1",
+    "gunsnprices": "^0.1.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "fastify": "^5.12.8",
+    "typescript": "^5.9.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
